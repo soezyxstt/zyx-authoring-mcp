@@ -1,4 +1,4 @@
 interface:
   display_name: "Zyx Content Revisions"
-  short_description: "Revise and release existing Zyx learning content"
-  default_prompt: "Use $zyx-content-revisions to update the requested existing Idea or learning Product by stable ID, retain the current live version during drafting, and prepare an exact reviewed release."
+  short_description: "Edit stable Zyx content, UI visuals and print fallbacks"
+  default_prompt: "Use $zyx-content-revisions to edit stable units and UI SDK visuals with matching print fallbacks. Retain successor identities and affected Diktat lineage. Verify V4 logic without a browser, request final PDFs only when needed, and read full context before authorized release. Use only the zyx-prd MCP connection; use advertised tool names and keep dotted operation arguments unchanged."

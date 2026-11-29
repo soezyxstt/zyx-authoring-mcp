@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "zyx-authoring-production": {
+    "zyx-prd": {
       "type": "streamable-http",
       "url": "https://www.zyxacademy.com/api/mcp/authoring"
     }

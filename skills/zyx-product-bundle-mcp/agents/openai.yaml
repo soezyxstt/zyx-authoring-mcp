@@ -1,4 +1,4 @@
 interface:
   display_name: "Zyx Product Bundle MCP"
-  short_description: "Author V4 learning products or V5 solution collections"
-  default_prompt: "Use $zyx-product-bundle-mcp and call workflow.get_playbook first. Use the current playbook and contract. Create only the requested V4 Article, Diktat or flashcards, or select V5 for a standalone solution collection. Follow the applicable independent review and publication gates."
+  short_description: "Create UI SDK learning visuals and reviewed V4/V5 drafts"
+  default_prompt: "Use $zyx-product-bundle-mcp with live typed contracts, learning_ui visuals and meaningful print fallbacks for Articles and Diktats. Review sources and calculations with purpose logic; request purpose pdf only for final Diktats. Keep exact revisions and publication authority. Use only the zyx-prd MCP connection; use advertised tool names and keep dotted operation arguments unchanged."
