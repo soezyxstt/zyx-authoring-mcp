@@ -6,7 +6,7 @@ description: Membuat Artikel/Diktat V4 dengan visual UI SDK, flashcard dan Pemba
 # Zyx Product Bundle MCP
 
 <!-- BEGIN:environment-connection -->
-Gunakan koneksi MCP `zyx-stg` untuk environment `staging` di endpoint `https://staging.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.5.10"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
+Gunakan koneksi MCP `zyx-stg` untuk environment `staging` di endpoint `https://staging.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.5.11"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
 
 Panggil nama tool dari `tools/list`. Nama bertitik di skill ini merujuk ke operasi; nama panggilan biasanya mengganti titik dengan `_`, seperti `admin_environment`. Pengecualian: `authoring.get_solution_collection_review_context` memakai `authoring_solution_review_context`. Pertahankan nama bertitik pada argumen `operation` serta identitas konfirmasi dan receipt.
 
@@ -17,12 +17,18 @@ Jika akses kedaluwarsa atau izin kurang, ikuti [pemulihan koneksi](../zyx-operat
 
 ## Mulai dari kontrak aktif
 
-1. Panggil `workflow.get_playbook` pada awal tahap dan saat melanjutkan sesi: `skill: "zyx-product-bundle-mcp"`, `stage: "product"`, `bootstrapProtocol: 1`, `pluginVersion: "0.5.10"`. Isi `clientCapabilities.independentSubagents`, `localArtifactFiles` dan `pdfRendering` sesuai kemampuan nyata. Tahap Product memerlukan subagent independen; jangan menyatakan kemampuan yang tidak ada.
+1. Panggil `workflow.get_playbook` pada awal tahap dan saat melanjutkan sesi: `skill: "zyx-product-bundle-mcp"`, `stage: "product"`, `bootstrapProtocol: 1`, `pluginVersion: "0.5.11"`. Isi `clientCapabilities.independentSubagents`, `localArtifactFiles` dan `pdfRendering` sesuai kemampuan nyata. Tahap Product memerlukan subagent independen; jangan menyatakan kemampuan yang tidak ada.
 2. Baca modul `common/execution`, `product/workflow`, `product/editorial`, `product/quality-rubric`, `product/flashcards` dan `product/derivation-audit` yang dikembalikan. Jika bootstrap gagal atau `compatibility.status` adalah `incompatible`, hentikan authoring dan laporkan `remediation`; jangan menggantinya dengan panduan lokal lama.
 3. Untuk produk baru, pilih scope lewat katalog, lalu mulai atau lanjutkan `idea_product` dengan Source Pack valid dan `bootstrapToken`. Ambil `workflow.get_contract` dengan `runToken` dan bootstrap yang sama. Baca Idea dan learning section published serta sumber/kutipan aktif untuk scope tersebut; cek draft yang ada sebelum membuat yang baru.
 4. Gunakan `productBundle.initialDraft` hanya bila tool itu benar-benar tersedia pada koneksi. Ambil schema `productDraftInput` dari `productBundle.schemaDocuments`: GET `path` pada origin MCP yang sama, cocokkan SHA-256 byte respons dengan `sha256`, lalu simpan untuk revisi kontrak itu. Ambil schema lain hanya saat jenis isi memerlukannya. HTTP 409 atau drift mewajibkan playbook/kontrak segar dan validasi ulang. Katalog tool yang ringkas tidak menggantikan schema isi lengkap.
 
 Gunakan V4 untuk Artikel/Diktat baru. Jika direct draft belum tersedia, ikuti jalur arsip V4 yang diiklankan. Jika preview lokal tidak tersedia, laporkan batas pemeriksaannya; hal itu tidak mengubah dukungan tool draft. Jika server belum mendukung V4, hentikan cabang V4. Jangan menganggap perubahan repositori sudah terpasang pada server atau host.
+
+## Ringkasan UTS/UAS lintas bab
+
+Jika kontrak live mengiklankan `productBundle.examReview`, pakai `workflow.start` dengan `workflow: "idea_product"`, bootstrap tahap product, `courseKey`, dan `examScope: { exam: "uts" | "uas", chapterKeys: [...] }`. Gunakan minimal dua kunci bab berbeda dari katalog mata kuliah yang sama, dalam urutan baca. Jangan kirim `chapterKey` tunggal atau satu Source Pack. Sumber dan Idea wajib aktif/published dalam cakupan terpilih; setiap bab perlu diwakili oleh Idea. Ringkasan tidak mengganti materi bab asal.
+
+Buat Artikel atau Diktat V4 sendiri, atau keduanya. Jangan sertakan flashcard atau koleksi V5. Artikel cukup memandu pilihan konsep dan kesalahan umum, bukan menyalin seluruh artikel. Diktat memuat peta topik, rumus beserta syarat, contoh singkat, dan cek akhir. Targetkan 10 sampai 12 halaman fisik; PDF kanonis tidak boleh lewat 15 halaman. Verifikasi jumlah halaman melalui `purpose: "pdf"`. Aturan Diktat bab biasa tetap berlaku.
 
 ## Susun draft, periksa isi, lalu stage
 
