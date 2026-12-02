@@ -6,7 +6,7 @@ description: Merevisi Idea V3 dan Product belajar V3/V4/V5 yang tersimpan dengan
 # Revisi konten akademik Zyx
 
 <!-- BEGIN:environment-connection -->
-Gunakan koneksi MCP `zyx-stg` untuk environment `staging` di endpoint `https://staging.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.7.0"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
+Gunakan koneksi MCP `zyx-stg` untuk environment `staging` di endpoint `https://staging.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.7.1"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
 
 Panggil nama tool dari `tools/list`. Nama bertitik di skill ini merujuk ke operasi; nama panggilan biasanya mengganti titik dengan `_`, seperti `admin_environment`. Pengecualian: `authoring.get_solution_collection_review_context` memakai `authoring_solution_review_context`. Pertahankan nama bertitik pada argumen `operation` serta identitas konfirmasi dan receipt.
 
@@ -19,7 +19,7 @@ Jika akses kedaluwarsa atau izin kurang, ikuti [pemulihan koneksi](../zyx-operat
 
 Verifikasi target lewat `admin.environment`, lalu `admin.capabilities` domain `authoring` dengan `expectedEnvironment` dan `expectedOrigin`. Baca, edit, review dan rilis memakai scope `authoring:read`, `authoring:stage`, `authoring:review`, `authoring:publish`. Discovery tidak memberi izin; gunakan compact/target hanya bila schema server mendukungnya.
 
-Pilih `kind: "idea"` atau `"product"`. Ambil `workflow.get_playbook` dengan `skill: "zyx-idea-bundle-mcp"` atau `skill: "zyx-product-bundle-mcp"`, tahap yang cocok, `bootstrapProtocol: 1`, `pluginVersion: "0.7.0"` dan kemampuan host nyata. Ikuti modul aktif; hentikan saat incompatible. Skill ini bukan ID bootstrap. Product tetap memerlukan Creator, Critic dan Student POV terpisah.
+Pilih `kind: "idea"` atau `"product"`. Ambil `workflow.get_playbook` dengan `skill: "zyx-idea-bundle-mcp"` atau `skill: "zyx-product-bundle-mcp"`, tahap yang cocok, `bootstrapProtocol: 1`, `pluginVersion: "0.7.1"` dan kemampuan host nyata. Ikuti modul aktif; hentikan saat incompatible. Skill ini bukan ID bootstrap. Product tetap memerlukan Creator, Critic dan Student POV terpisah.
 
 Protokol `authoring-revision` memakai bootstrap serta revisi tepat, tanpa `dryRun`, `requestKey`, `confirmationToken` atau field target environment. Artifact tersimpan memberi scope; tidak perlu Source Pack baru atau run lama. Pertahankan versi asal untuk edit biasa. Upgrade Artikel V4 memakai operasi eksplisit di bawah. Revisi V1/V2 tidak didukung.
 
@@ -101,7 +101,7 @@ Baca revisi hasil dan pastikan kartu serta kedua pin muncul. Jika menambah kartu
    - **Satu Diktat turunan dalam import Artikel.** Upgrade Artikel dan Diktat V4 pasangan dalam draft yang sama. Dalam contoh Gradien, Artikel dan Diktat sudah memiliki ID pada cetak biru. Topik sudah memiliki `rumus-gradien` dan `cek-gradien`, serta Diktat sudah meringkas rumus di `unit-gradien`.
    - **Beberapa Diktat mandiri seperti pada bab Pertaksamaan dan Fungsi.** Identifikasi import yang memuat Artikel. Jika Diktat mandiri tersimpan di import terpisah, upgrade import Artikel saja dengan operasi Artikel di bawah. Satu Diktat turunan dalam import Artikel tetap ikut pola pasangan. Revisi tiap Diktat mandiri hanya jika isinya perlu berubah. Gunakan revisi V4 sendiri dengan registry visual sendiri dan tanpa `sourceArticleId` atau `sourceElementRefs`. Jika import Artikel sendiri berisi Diktat mandiri atau lebih dari satu Diktat, laporkan batas `chapterArticleUpgrade.eligible` dan hentikan upgrade in-place untuk import itu.
 2. Fork import Artikel dengan `authoring.create_revision`. Kirim `kind: "product"`, `baseImportId`, `expectedRevision` dan bootstrap Product. Jika membatasi `entityIds`, sertakan Artikel dan Diktat pasangan yang akan diedit. Baca kembali draft hasilnya. Pertahankan ID, flashcard, set dan pin dependensi kartu lama. Jika mengubah jenis blok `explanation` lama, perbarui `explanationBlockIds` ke blok `explanation` lain dalam bagian yang sama.
-3. Contoh berikut membentuk satu payload `authoring.patch_revision`. `blueprint` adalah JSON **Complete chapter draft** dari `product/editorial`. `draft` adalah konteks penuh sesudah fork, dan `bootstrapToken` token Product aktif. Contoh menambah investigasi sebelum retrieval sambil mempertahankan ringkasan rumus yang sudah ada pada Diktat pasangan. Cocokkan ID, bagian, sumber dan isi dengan import nyata sebelum mengirim.
+3. Contoh berikut membentuk satu payload `authoring.patch_revision`. Muat ulang `tools/list` pada environment yang sama jika schema klien belum memuat `upgrade_article_v5`. `blueprint` adalah JSON **Complete chapter draft** dari `product/editorial`. `draft` adalah konteks penuh sesudah fork, dan `bootstrapToken` token Product aktif. Contoh menambah investigasi sebelum retrieval sambil mempertahankan ringkasan rumus yang sudah ada pada Diktat pasangan. Cocokkan ID, bagian, sumber dan isi dengan import nyata sebelum mengirim.
 
 ```js
 const article = draft.bundle.products.find(product => product.id === "article-gradien");
