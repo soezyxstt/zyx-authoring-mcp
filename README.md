@@ -25,7 +25,7 @@ For a local MCP snapshot, render an environment package with `scripts/configure_
 
 - Environment: `production`
 - Plugin ID: `zyx-prd`
-- Release version: `0.8.1`
+- Release version: `0.8.2`
 - Bootstrap protocol: `1`
 - MCP server ID: `zyx-prd`
 - Endpoint: `https://www.zyxacademy.com/api/mcp/authoring`
