@@ -2,6 +2,8 @@
 
 This package connects an MCP host to one explicitly named Zyx environment. Focused skills route academic authoring, content revisions, blogs, forms, media and recovery to the server's current capabilities.
 
+Release 0.8.4 updates the MCP resource endpoints to the dedicated LMS origins (`https://app-staging.zyxacademy.com/api/mcp/authoring` for staging and `https://app.zyxacademy.com/api/mcp/authoring` for production) for the two-deployment marketing and LMS split.
+
 Release 0.8.1 documents the atomic cutover from published Product V3 chapters to Article V5 and Diktat V4.
 
 Release 0.8.0 guides agents to author Product Bundles and assessments in Indonesian and English by default and add English to existing records through stable-ID edits. Check the server, published package, immutable skill pin and installed host separately.
@@ -25,10 +27,10 @@ For a local MCP snapshot, render an environment package with `scripts/configure_
 
 - Environment: `production`
 - Plugin ID: `zyx-prd`
-- Release version: `0.8.2`
+- Release version: `0.8.4`
 - Bootstrap protocol: `1`
 - MCP server ID: `zyx-prd`
-- Endpoint: `https://www.zyxacademy.com/api/mcp/authoring`
+- Endpoint: `https://app.zyxacademy.com/api/mcp/authoring`
 - Skill suffix: none
 <!-- END:environment-config -->
 
@@ -58,7 +60,7 @@ Older installations need a host package/configuration update as well as the serv
 | Staging | `zyx-authoring-mcp-staging` | `zyx-authoring-staging` | `zyx-stg` |
 | Production | `zyx-authoring-mcp` | `zyx-authoring-production` | `zyx-prd` |
 
-Install the reviewed package for the intended environment, replace its previous entry through the host's supported plugin or MCP settings, and reload or rescan tools. Do not keep both entries active for the same endpoint. Update staging and production separately; the generator does not publish either variant. If the host creates a new OAuth client, complete its consent flow. The endpoint URL stays the same. Existing narrow grants do not gain permissions from a package upgrade; reauthorize for the additional scopes needed by the task. Do not edit host cache files or replace OAuth with a manually issued bearer proxy to recover admin/provider delegation.
+Install the reviewed package for the intended environment, replace its previous entry through the host's supported plugin or MCP settings, and reload or rescan tools. Do not keep both entries active for the same endpoint. Update staging and production separately; the generator does not publish either variant. If the host creates a new OAuth client or connects to the new LMS origin (`app-staging.zyxacademy.com` for staging, `app.zyxacademy.com` for production), complete its consent flow. Existing narrow grants do not gain permissions from a package upgrade; reauthorize for the additional scopes needed by the task. Do not edit host cache files or replace OAuth with a manually issued bearer proxy to recover admin/provider delegation.
 
 A production build of this source is only a candidate until its own reviewed release. Updating the staging package does not change the production package, marketplace entry or server pin.
 
@@ -97,7 +99,7 @@ Blog creation always starts as a draft. Search and edit context provide revision
 
 Admin writes use the exact payload, `requestKey`, `dryRun` plan and confirmation token. Existing authorization for ordinary draft work remains valid across those steps. A lost response uses `admin.operation_receipt`: `committed` attests only the database transaction, while `not_recorded` is inconclusive. Reuse the same key and payload, obtaining a fresh plan if necessary. Queued provider work is separate; inspect its job and never automatically replay an `unknown` provider outcome.
 
-Background work uses the Google Cloud Tasks adapter. Agents use the advertised domain tools and application job status; they do not create queue tasks or configure Inngest. Some internal adapter and event names still use Inngest terms for compatibility. Queue acceptance is not completion, and an admin operation receipt does not certify a provider result.
+Background work uses the Google Cloud Tasks adapter. Agents use the advertised domain tools and application job status; they do not create queue tasks. Queue acceptance is not completion, and an admin operation receipt does not certify a provider result.
 
 ## Host manifests and CLI helpers
 
@@ -126,7 +128,7 @@ Bootstrap binds the authenticated session and environment audience. On revision 
 
 Package builds only replace files in an owned output directory. A non-empty unmanaged output or an output containing unknown files is rejected; use a new output path rather than deleting user files.
 
-- **Bootstrap, workflow, and catalog**: `workflow.get_playbook`, `workflow.list`, `catalog.list_courses`, `catalog.list_chapters`, `source.list_files`, `source.list_reference_files`, `source.read_file`, `source.ingest`, `source.list_packs`, `source.get_pack`, `workflow.start`, `workflow.get_run`, `workflow.get_contract` (`authoring:read`). Stored course PDFs can be inspected and ingested without a local attachment; local originals remain supported. Ingested Source Packs use the configured private storage adapter and `impor_bundle` (`status: validated`).
+- **Bootstrap, workflow, and catalog**: `workflow.get_playbook`, `workflow.list`, `catalog.list_courses`, `catalog.list_chapters`, `source.list_files`, `source.list_reference_files`, `source.read_file`, `source.list_packs`, `source.get_pack`, `workflow.start`, `workflow.get_run`, `workflow.get_contract` (`authoring:read`). `source.ingest` requires `authoring:read` and `authoring:stage` because it persists the Source Pack to private storage and `impor_bundle`. Stored course PDFs can be inspected and ingested without a local attachment; local originals remain supported. Ingested Source Packs use the configured private storage adapter and `impor_bundle` (`status: validated`).
 - **PDF jobs**: When `source.read_file` returns a job, poll `source.get_read_job` with the same `fileKey` and `jobId` after `pollAfterMs`. Polling requires `authoring:stage` in addition to read permission for the source workflow. Retry failed pages only after inspecting their errors; retain completed page content.
 - **Validation and submission**: `authoring.validate_idea_bundle`, `authoring.submit_idea_bundle`, `authoring.validate_product_bundle`, `authoring.submit_product_bundle`, `assessment.validate_quiz_draft`, `assessment.submit_quiz_draft`, `assessment.validate_reference_draft`, `assessment.submit_reference_draft` (`authoring:read` for validation, `authoring:stage` for submission).
 - **Direct drafts when advertised**: `authoring.create_idea_draft` and `authoring.create_product_draft` (`authoring:stage`) build metadata and archives on the server, then use the same validation and staging gates. Read their current schema descriptors. Neither tool grants review or publication, and neither is a general binary-asset or cross-import lineage uploader.

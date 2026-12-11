@@ -8,7 +8,7 @@ description: Membuat dan mengedit Artikel, Diktat, Flashcard, dan Pembahasan soa
 Pembuatan Product berbasis bundle (`authoring.create_product_draft`, `authoring.submit_product_bundle`) sudah dinonaktifkan dan mengembalikan `BUNDLE_AUTHORING_DISABLED`. Gunakan tool langsung per entitas (`article.*`, `diktat.*`, `flashcard.*`, `solution.*`) agar pembuatan dan pengeditan konten jauh lebih ringkas, granular, dan aman.
 
 <!-- BEGIN:environment-connection -->
-Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://www.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.2"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
+Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://app.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.4"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
 
 Panggil nama tool dari `tools/list`. Nama bertitik di skill ini merujuk ke operasi; nama panggilan biasanya mengganti titik dengan `_`, seperti `admin_environment`. Pengecualian: `authoring.get_solution_collection_review_context` memakai `authoring_solution_review_context`. Pertahankan nama bertitik pada argumen `operation` serta identitas konfirmasi dan receipt.
 
@@ -19,7 +19,7 @@ Jika akses kedaluwarsa atau izin kurang, ikuti [pemulihan koneksi](../zyx-operat
 
 ## Bahasa Indonesia, Inggris, dan standar pedagogis
 
-- Panggil `workflow.get_playbook` dengan `skill: "zyx-product-bundle-mcp"`, `stage: "product"`, `bootstrapProtocol: 1`, `pluginVersion: "0.8.2"` untuk memeriksa kompatibilitas protokol dan panduan editorial aktif.
+- Panggil `workflow.get_playbook` dengan `skill: "zyx-product-bundle-mcp"`, `stage: "product"`, `bootstrapProtocol: 1`, `pluginVersion: "0.8.4"` untuk memeriksa kompatibilitas protokol dan panduan editorial aktif.
 - Tulis Bahasa Indonesia pada field utama dan tambahkan `translations.en` pada node yang mendukungnya sesuai kebutuhan.
 - Gunakan [bahasa-ajar](../bahasa-ajar/SKILL.md) untuk prosa tutor sebaya yang singkat, intuisi konkret dulu, 2 sampai 4 kalimat per ide, tanpa em-dash atau en-dash, dan [instructional-language](../instructional-language/SKILL.md) untuk padanan Bahasa Inggris.
 - Gunakan [visual-teknik](../visual-teknik/SKILL.md) untuk visual belajar `learning_ui` (utamakan `scene_3d` dengan `view2d` tertaut saat kedalaman membantu, dan sediakan `staticFallback` cetak).

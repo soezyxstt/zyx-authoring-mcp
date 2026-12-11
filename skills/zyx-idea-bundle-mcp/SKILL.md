@@ -8,7 +8,7 @@ description: Membuat, membaca, mengedit, dan menerbitkan Idea, relasi Idea, dan 
 Pembuatan Idea berbasis bundle (`authoring.create_idea_draft`, `authoring.submit_idea_bundle`) sudah dinonaktifkan dan mengembalikan `BUNDLE_AUTHORING_DISABLED`. Gunakan tool `idea.*` secara langsung untuk membuat dan mengedit Idea satu per satu.
 
 <!-- BEGIN:environment-connection -->
-Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://www.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.2"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
+Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://app.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.4"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
 
 Panggil nama tool dari `tools/list`. Nama bertitik di skill ini merujuk ke operasi; nama panggilan biasanya mengganti titik dengan `_`, seperti `admin_environment`. Pengecualian: `authoring.get_solution_collection_review_context` memakai `authoring_solution_review_context`. Pertahankan nama bertitik pada argumen `operation` serta identitas konfirmasi dan receipt.
 
@@ -19,7 +19,7 @@ Jika akses kedaluwarsa atau izin kurang, ikuti [pemulihan koneksi](../zyx-operat
 
 ## Cek cakupan dan Idea yang ada
 
-1. Panggil `workflow.get_playbook` dengan identitas `{"skill": "zyx-idea-bundle-mcp", "stage": "idea", "bootstrapProtocol": 1, "pluginVersion": "0.8.2"}` untuk memastikan kompatibilitas protokol dan membaca panduan terbaru.
+1. Panggil `workflow.get_playbook` dengan identitas `{"skill": "zyx-idea-bundle-mcp", "stage": "idea", "bootstrapProtocol": 1, "pluginVersion": "0.8.4"}` untuk memastikan kompatibilitas protokol dan membaca panduan terbaru.
 2. Verifikasi koneksi dengan `admin.environment`, lalu ambil `courseId` dan `chapterId` lewat `catalog.list_courses` serta `catalog.list_chapters`.
 2. Periksa Idea yang sudah ada dengan `idea.list` (filter `courseId`, `chapterId`, `status`, `query`) untuk mencegah duplikasi.
 3. Jika perlu membaca sumber tervalidasi, gunakan `source.list_packs` dan `source.get_pack` atau ikuti [zyx-source-pack-mcp](../zyx-source-pack-mcp/SKILL.md).

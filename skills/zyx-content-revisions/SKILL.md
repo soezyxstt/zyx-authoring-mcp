@@ -8,7 +8,7 @@ description: Mengedit Idea, Artikel, Diktat, Flashcard, dan Pembahasan tersimpan
 Semua konten akademik tersimpan (Idea, Artikel, Diktat, Flashcard, dan Pembahasan) kini diedit langsung per entitas di database tanpa perlu `create_revision`, `patch_revision`, `plan_release`, atau arsip ZIP bundle.
 
 <!-- BEGIN:environment-connection -->
-Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://www.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.2"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
+Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://app.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.4"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
 
 Panggil nama tool dari `tools/list`. Nama bertitik di skill ini merujuk ke operasi; nama panggilan biasanya mengganti titik dengan `_`, seperti `admin_environment`. Pengecualian: `authoring.get_solution_collection_review_context` memakai `authoring_solution_review_context`. Pertahankan nama bertitik pada argumen `operation` serta identitas konfirmasi dan receipt.
 
@@ -19,7 +19,7 @@ Jika akses kedaluwarsa atau izin kurang, ikuti [pemulihan koneksi](../zyx-operat
 
 ## Verifikasi environment dan izin
 
-1. Panggil `admin.environment` dan `admin.capabilities` untuk memastikan target environment serta scope OAuth aktif (`authoring:read`, `authoring:stage`, `authoring:publish`, `authoring:withdraw`). Jika perlu memeriksa kompatibilitas protokol, panggil `workflow.get_playbook` dengan `skill: "zyx-idea-bundle-mcp"` atau `skill: "zyx-product-bundle-mcp"`, `bootstrapProtocol: 1`, `pluginVersion: "0.8.2"`.
+1. Panggil `admin.environment` dan `admin.capabilities` untuk memastikan target environment serta scope OAuth aktif (`authoring:read`, `authoring:stage`, `authoring:publish`, `authoring:withdraw`). Jika perlu memeriksa kompatibilitas protokol, panggil `workflow.get_playbook` dengan `skill: "zyx-idea-bundle-mcp"` atau `skill: "zyx-product-bundle-mcp"`, `bootstrapProtocol: 1`, `pluginVersion: "0.8.4"`.
 2. Gunakan `expectedRevision` yang dikembalikan saat baca (`get` / `get_outline` / `get_block`) agar edit tidak saling menimpa. Jika muncul `REVISION_CONFLICT`, baca ulang entitas terbaru sebelum mencoba lagi.
 
 ## Edit cepat 1 paragraf atau 1 item (langsung live)

@@ -6,7 +6,7 @@ description: Memulihkan koneksi OAuth, izin kurang, respons operasi Zyx MCP yang
 # Pemulihan operasi Zyx MCP
 
 <!-- BEGIN:environment-connection -->
-Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://www.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.2"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
+Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://app.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.4"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
 
 Panggil nama tool dari `tools/list`. Nama bertitik di skill ini merujuk ke operasi; nama panggilan biasanya mengganti titik dengan `_`, seperti `admin_environment`. Pengecualian: `authoring.get_solution_collection_review_context` memakai `authoring_solution_review_context`. Pertahankan nama bertitik pada argumen `operation` serta identitas konfirmasi dan receipt.
 
@@ -43,7 +43,7 @@ Jika hasil lama belum jelas, jangan mengganti isi atau `requestKey`. Sesudah has
 
 ## Antrean dan status job
 
-Google Cloud Tasks mengantar pekerjaan melalui adapter server. Nama `inngest` dan bentuk event lama dapat tetap muncul sebagai lapisan kompatibilitas di kode; itu bukan instruksi untuk menyiapkan akun Inngest, memanggil `/api/inngest` atau membuat task Google langsung. Gunakan tool domain dan ID aplikasi yang dikembalikan. Receipt antrean hanya membuktikan permintaan tersimpan; hasil backend tetap perlu diperiksa.
+Google Cloud Tasks mengantar pekerjaan melalui adapter server. Jangan menyiapkan akun provider antrean, memanggil endpoint antrean internal, atau membuat task Google langsung. Gunakan tool domain dan ID aplikasi yang dikembalikan. Receipt antrean hanya membuktikan permintaan tersimpan; hasil backend tetap perlu diperiksa.
 
 | Pekerjaan | Status dan tindakan berikutnya |
 | --- | --- |

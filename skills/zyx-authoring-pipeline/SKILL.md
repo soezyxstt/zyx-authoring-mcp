@@ -8,7 +8,7 @@ description: Mengatur alur Zyx dari Source Pack ke Idea, Artikel, Diktat, Flashc
 Pembuatan konten berbasis Product/Idea Bundle kini dinonaktifkan (`BUNDLE_AUTHORING_DISABLED`). Gunakan tool entitas langsung (`idea.*`, `article.*`, `diktat.*`, `flashcard.*`, `solution.*`) untuk membuat dan mengedit konten secara langsung di database.
 
 <!-- BEGIN:environment-connection -->
-Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://www.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.2"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
+Gunakan koneksi MCP `zyx-prd` untuk environment `production` di endpoint `https://app.zyxacademy.com/api/mcp/authoring` (`pluginVersion: "0.8.4"`, `bootstrapProtocol: 1`). Jangan gunakan koneksi Zyx dari environment lain. Verifikasi identitas koneksi sebelum memulai run atau melakukan staging.
 
 Panggil nama tool dari `tools/list`. Nama bertitik di skill ini merujuk ke operasi; nama panggilan biasanya mengganti titik dengan `_`, seperti `admin_environment`. Pengecualian: `authoring.get_solution_collection_review_context` memakai `authoring_solution_review_context`. Pertahankan nama bertitik pada argumen `operation` serta identitas konfirmasi dan receipt.
 
@@ -19,7 +19,7 @@ Jika akses kedaluwarsa atau izin kurang, ikuti [pemulihan koneksi](../zyx-operat
 
 ## Pilihan tahap dan skill
 
-1. Panggil `workflow.get_playbook` dengan identitas `{"skill": "zyx-authoring-pipeline", "stage": "pipeline", "bootstrapProtocol": 1, "pluginVersion": "0.8.2"}` untuk memastikan kompatibilitas protokol dan membaca panduan terbaru dari server.
+1. Panggil `workflow.get_playbook` dengan identitas `{"skill": "zyx-authoring-pipeline", "stage": "pipeline", "bootstrapProtocol": 1, "pluginVersion": "0.8.4"}` untuk memastikan kompatibilitas protokol dan membaca panduan terbaru dari server.
 2. Verifikasi koneksi dengan `admin.environment` dan periksa daftar mata kuliah/bab lewat `catalog.list_courses` serta `catalog.list_chapters`.
 2. Periksa konten yang sudah ada dengan `idea.list`, `article.list`, `diktat.list`, `flashcard.list_sets`, `solution.list`, atau `content.migration_status` sebelum membuat entitas baru.
 3. Pilih skill sesuai pekerjaan:
